@@ -1,0 +1,187 @@
+// annotations
+.only 
+.skip
+
+
+hooks and flows:
+beforeEach and beforeAll are the two setup hooks; afterEach and afterAll are their tear down counterparts.
+// test.beforeAll - runs once within the spec file before all tests in the file, can be used for setup that is shared across tests
+// test.afterAll - runs once after all tests in the file, can be used for cleanup that is shared across tests
+// test.beforeEach - runs before each test in the file, can be used for setup that is needed for every test
+// test.afterEach - runs after each test in the file, can be used for cleanup that is needed after every test
+
+
+--- css locators
+Locator Types:
+
+1) by ID - most efficient and fast way to locate an element
+
+2) By Name - if no ID, another preferred way
+
+3) XPath - DOM structure, there can be various XPaths to locate an element
+
+4) By CSS Selector - Another useful way of finding an elemenet
+
+5) By TagName - this locator is to find an element matching a specified Tag Name
+
+6) By Class - matches the value specified by Class
+
+7) By LinkText - if there any link on the page, its super easy to locate them, but verify that link is unique
+
+css 
+# before id
+
+"#tabsearch" or 'nav#tabsearch'
+
+----------------------------
+
+dot . before class
+
+* selects all
+
+h1.entry-content p1:nth-child(4)
+
+"div.sg-col-inner div.sg-col-inner"
+
+"div.nav-fill #twotabsearchtextbox"
+
+'div.nav-right input[type="submit"]'
+
+"div.article-wrapper.active div[role=button]"
+
+"div[class*=_p13n-zg-nav-tab-all_style_zg-tabs-l"]
+
+"div.issue-card-container div.issue-card-wrapper"
+
+
+
+xpath
+// for all
+---------
+/ for direct child
+----------
+* select all
+-----------
+
+"//div[@class='a-row a-spacing-base']/input[@type='email']"
+
+"//div[@class='a-section']//h4"
+
+"//div[@class='help-content'] / h1"
+
+"//div[@class='page-container'] //h1"
+
+"//label // h2''
+
+"//input[@id='hubHelpSearchInput']"
+
+"//div[@class='page-wrapper'] // h2"
+
+From Child to Parent:
+''//*[@id='site]/../..
+
+--------
+
+using and
+'//al[@aria-label='Anazon' and chref='/ref-nav_ logo']"
+
+using contains
+//div[@id='nav-tools']//a[contains(@href, 'ct&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth')]"
+"//div[@id='legalTextRow']/a[contains(@href,'ie=UTF8&nodeId=508088')]"
+"//a[contains(@href, nav_cs bestsellers')]"
+
+using starts with
+//a[starts-with(@href,/gp/bestsellers/?")]'
+
+using text
+"//*[contains(text(), 'Lets go')]" or '//*(text()="Sup")'
+"//div[@id='nav-xshop']//a[text()='Best Sellers']"
+"//h2[text() ='The warm-weather edit']"
+"//h2[contains (text(), "The warm-weather edit')]"
+
+
+
+import { test, expect } from '@playwright/test';
+
+const URL = "http://localhost:5173/";   
+
+// css selectors
+// css 
+// # before id
+
+// "#tabsearch" or 'nav#tabsearch'
+
+// ----------------------------
+
+// dot . before class
+
+// * selects all
+
+// h1.entry-content p1:nth-child(4)
+
+// "div.sg-col-inner div.sg-col-inner"
+
+// "div.nav-fill #twotabsearchtextbox"
+
+// 'div.nav-right input[type="submit"]'
+
+// "div.article-wrapper.active div[role=button]"
+
+// "div[class*=_p13n-zg-nav-tab-all_style_zg-tabs-l"]
+
+// "div.issue-card-container div.issue-card-wrapper"
+
+test('locators', async ({ page }) => {
+  await page.goto(URL);
+
+  // By tag
+  const settingsButton = page.locator("svg").last();
+  await settingsButton.click();
+  await page.waitForTimeout(4000);
+  await settingsButton.click();
+
+  // By class value
+  const settingsButtonByClass = page.locator("path.m5md0gb6l");
+  await settingsButtonByClass.click();
+
+  // By attribute value
+  const darkThemeButton = page.locator("[value='dark']");
+  await darkThemeButton.click();
+  await page.waitForTimeout(4000);
+
+  // By ID
+  const menuItem2 = page.locator("css=#application-menu-item-2");
+  await menuItem2.click();
+
+  // By Id and Attribute value
+  const menuItem2Expanded = page.locator(
+    'css=#application-menu-item-2[aria-expanded="true"]',
+  );
+  await expect(menuItem2Expanded).toBeVisible();
+
+  const menuItem2Unclick = page.locator("#application-menu-item-2");
+  await menuItem2Unclick.click();
+  const menuItem2NotExpanded = page.locator(
+    '#application-menu-item-2[aria-expanded="false"]',
+  );
+  await expect(menuItem2NotExpanded).toBeVisible();
+
+  // by child
+  const generalLedgerButton = page.locator(
+    "li #application-menu-item-1 > span.text-center:nth-child(1)",
+  );
+  await generalLedgerButton.click();
+
+  // by full text content
+  const depositInterests = page.locator('span:has-text("Deposits/Interest")');
+  await depositInterests.click();
+
+  // by partial text
+  const bankRelocation = page.locator(':text("Bank Re")');
+  await bankRelocation.click();
+  await page.waitForTimeout(4000);
+
+
+
+  //// "div[class*=_p13n-zg-nav-tab-all_style_zg-tabs-l"] contains
+})

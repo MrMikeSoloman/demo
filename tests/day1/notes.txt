@@ -1,0 +1,10 @@
+npx playwright test --project=chromium --debug
+npx playwright test --headed 
+npx playwright test --project=chromium --headed
+npx playwright test spec example.spec.js --project=chromium --headed
+npx playwright test -g "has title" --project=chromium --headed
+
+python - snake case test_number_one.py
+js - kebab case test-number-one <- spec files
+     const fixturesButton <- camelCase variable names, functions/method
+     FixturesButton <- classes names
